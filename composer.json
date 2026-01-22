@@ -1,0 +1,28 @@
+{
+    "name": "calema/announcement-system",
+    "description": "Announcement and notification system for Calema platform",
+    "type": "library",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Calema Team"
+        }
+    ],
+    "require": {
+        "php": "^8.2",
+        "laravel/framework": "^12.0",
+        "calema/multi-tenancy": "*"
+    },
+    "autoload": {
+        "psr-4": {
+            "Calema\\AnnouncementSystem\\": "src/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Calema\\AnnouncementSystem\\AnnouncementSystemServiceProvider"
+            ]
+        }
+    }
+}

@@ -1,0 +1,57 @@
+name: announcement-system
+version: 1.0.0
+description: お知らせ・通知配信システム
+author: Calema Team
+category: communication
+
+features:
+  - お知らせ作成・編集・削除
+  - 全体配信・クラス別配信・個別配信
+  - 既読/未読管理
+  - カテゴリ・重要度設定
+  - ファイル添付対応
+  - 配信予約機能
+
+dependencies:
+  - calema/multi-tenancy
+  - calema/class-management
+
+routes:
+  web:
+    prefix: announcements
+    middleware: ['web', 'auth']
+  api:
+    prefix: api/announcements
+    middleware: ['web', 'auth']
+
+database:
+  migrations:
+    - create_announcements_table
+    - create_announcement_recipients_table
+
+mcp_tools:
+  - name: create_announcement
+    description: 新しいお知らせを作成
+    parameters:
+      - title
+      - content
+      - delivery_type
+      - priority
+
+  - name: list_announcements
+    description: お知らせ一覧を取得
+    parameters:
+      - filter
+      - unread_only
+
+  - name: mark_as_read
+    description: お知らせを既読にする
+    parameters:
+      - announcement_id
+
+use_cases:
+  - クラス全体へのお知らせ配信
+  - 個別保護者への連絡
+  - 緊急のお知らせ配信
+  - イベント案内の配信
+  - 既読確認が必要な重要連絡
