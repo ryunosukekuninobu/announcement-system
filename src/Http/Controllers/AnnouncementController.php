@@ -94,7 +94,17 @@ class AnnouncementController extends Controller
      */
     public function show(Announcement $announcement): View
     {
-        $announcement->load(['author', 'targetClass', 'recipients.user']);
+        $announcement->load([
+            'author',
+            'targetClass',
+            'recipients' => function ($query) {
+                $query->whereHas('user', function ($q) {
+                    $q->whereDoesntHave('roles', function ($roleQuery) {
+                        $roleQuery->whereIn('name', ['company_admin', 'system_admin']);
+                    });
+                })->with('user');
+            }
+        ]);
 
         return view('announcement-system::announcements.show', compact('announcement'));
     }

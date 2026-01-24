@@ -190,7 +190,14 @@ class Announcement extends Model
      */
     public function getReadCountAttribute(): int
     {
-        return $this->recipients()->whereNotNull('read_at')->count();
+        return $this->recipients()
+            ->whereNotNull('read_at')
+            ->whereHas('user', function ($query) {
+                $query->whereDoesntHave('roles', function ($q) {
+                    $q->whereIn('name', ['company_admin', 'system_admin']);
+                });
+            })
+            ->count();
     }
 
     /**
@@ -198,7 +205,13 @@ class Announcement extends Model
      */
     public function getRecipientCountAttribute(): int
     {
-        return $this->recipients()->count();
+        return $this->recipients()
+            ->whereHas('user', function ($query) {
+                $query->whereDoesntHave('roles', function ($q) {
+                    $q->whereIn('name', ['company_admin', 'system_admin']);
+                });
+            })
+            ->count();
     }
 
     /**
